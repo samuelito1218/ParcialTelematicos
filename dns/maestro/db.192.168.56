@@ -1,0 +1,15 @@
+$TTL 86400
+@   IN  SOA     maestro.empresa.local. admin.empresa.local. (
+                2026030101  ; Serial
+                3600        ; Refresh
+                1800        ; Retry
+                604800      ; Expire
+                86400 )     ; Negative Cache TTL
+
+; Servidores de nombres
+@       IN  NS      maestro.empresa.local.
+@       IN  NS      esclavo.empresa.local.
+
+; Registros PTR (inversos)
+10      IN  PTR     maestro.empresa.local.
+20      IN  PTR     esclavo.empresa.local.

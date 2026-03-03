@@ -1,0 +1,26 @@
+$TTL 86400
+@   IN  SOA     maestro.empresa.local. admin.empresa.local. (
+                2026030104  ; Serial
+                3600        ; Refresh
+                1800        ; Retry
+                604800      ; Expire
+                86400 )     ; Negative Cache TTL
+
+; Servidores de nombres
+@       IN  NS      maestro.empresa.local.
+@       IN  NS      esclavo.empresa.local.
+
+; Registros A (IPv4)
+maestro IN  A       192.168.56.10
+esclavo IN  A       192.168.56.20
+www     IN  A       192.168.56.10
+servidor2   IN  A       192.168.56.30
+prueba2 IN  A       192.168.56.40
+
+; Registros AAAA (IPv6)
+maestro IN  AAAA    fd00::1
+esclavo IN  AAAA    fd00::2
+
+; Registros CNAME (alias)
+web     IN  CNAME   www.empresa.local.
+ftp     IN  CNAME   maestro.empresa.local.

@@ -1,0 +1,22 @@
+acl "slaves" {
+    192.168.56.20;
+};
+
+acl "trusted" {
+    192.168.56.0/24;
+    127.0.0.1;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    recursion no;
+    allow-recursion { none; };
+    allow-query { any; };
+    allow-transfer { slaves; };
+    notify yes;
+
+    dnssec-validation auto;
+    listen-on { any; };
+    listen-on-v6 { any; };
+};
